@@ -1,15 +1,21 @@
-# Nom du projet
+# Console Snake multijoueur (Groupe 22)
 
-> [!IMPORTANT]
-> **À modifier** : ce repo a été créé depuis le template de projet du MakerSpace d'Amiens.
-> Remplacez ce README par la présentation de votre projet.
-> Les guides d'utilisation du template sont sur le
-> [site de documentation du MakerSpace](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/).
+Une console de jeu portable façon Game Boy, construite autour d'une **Seeed Studio
+XIAO ESP32S3** : écran TFT, joystick et deux boutons sur une carte conçue sous KiCad
+puis soudée. Objectif final : un **Snake à deux joueurs**, un sur la console et l'autre
+dans un navigateur, relié en Wi-Fi et WebSocket.
 
-Une phrase qui explique ce que fait le projet et pour qui.
+Projet de l'atelier Microcontrôleurs du MakerSpace d'Amiens (UniLaSalle).
 
-- **Documentation :** [site du projet](https://makerspace-amiens.github.io/template-project/) (sources dans [`docs/`](docs/))
-- **Fichiers du projet :** [`project/`](project/) (CAO, électronique, code)
+- **Documentation :** [site du projet](https://makerspace-amiens-2026-27.github.io/Microcontroller2627-Groupe22/) (sources dans [`docs/`](docs/))
+- **Fichiers du projet :** [`project/`](project/) (carte KiCad et firmware)
+
+## Avancement
+
+- [x] TD1 et TD2 : modules de la mallette testés sur breadboard
+- [x] TD3 : carte conçue sous KiCad (rev A sur 2 couches, rev B sur 1 couche), validations 1 et 2
+- [ ] TD4 : carte soudée et testée (fait jusqu'au joystick, reste l'écran), puis Pong
+- [ ] Projet : Snake multijoueur
 
 ## Équipe 22
 
