@@ -7,26 +7,46 @@ nav_order: 4
 
 # Software
 
-{: .a_supprimer }
-> Le **software** est l'application qui tourne sur un ordinateur, un téléphone ou
-> dans un navigateur : interface de contrôle, affichage ou traitement des données
-> envoyées par la carte. Supprimez cette page si votre projet n'en a pas.
-> Voir [Documenter son code et son firmware](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/tutorials/documenter-code-firmware/).
+{: .note }
+> Cette partie sera développée pendant le **projet Snake multijoueur**. Pour l'instant,
+> elle présente ce qui est prévu.
 
 ## Rôle de l'application
 
-{: .a_modifier }
-> Que fait l'application ? Qui l'utilise ? Ajoutez une capture d'écran de l'interface.
+Le software, c'est la **page web du joueur 2**. Il n'a pas de manette : il rejoint la
+partie depuis son téléphone ou son ordinateur, dans un simple navigateur. Il ne joue pas
+au même jeu que le joueur 1 (multijoueur asymétrique) : son rôle reste à définir, mais il
+doit changer réellement la partie.
 
-## Communication avec la carte
+La page affichera au minimum la phase de jeu (attente, partie, fin) et le score.
 
-{: .a_modifier }
-> Comment l'application échange-t-elle avec le firmware (USB série, Bluetooth, Wi-Fi) ?
-> Quel format de messages ?
+## Communication avec la console
+
+```mermaid
+flowchart LR
+  T["Téléphone du joueur 2<br/>(navigateur)"] <-->|"Wi-Fi : point d'accès<br/>créé par la console"| X["Console<br/>XIAO ESP32S3"]
+  X -->|"HTTP : envoie la page"| T
+  T <-->|"WebSocket : messages<br/>dans les deux sens"| X
+```
+
+| Étape | Ce qui se passe |
+|---|---|
+| Connexion | La console crée son propre réseau Wi-Fi, sans Internet. Le joueur 2 s'y connecte avec son téléphone |
+| Chargement | Il ouvre l'adresse de la console : elle lui envoie la page web (HTML, CSS, JavaScript) |
+| Pendant la partie | Une connexion WebSocket reste ouverte : la page envoie les actions du joueur 2, la console renvoie l'état du jeu |
+| Arbitrage | La console reste le seul arbitre : elle vérifie chaque demande et ignore les messages invalides |
+| Déconnexion | Prévue dans la machine à états de la console ; la page se reconnecte toute seule |
+
+Le format des messages (le protocole) sera écrit ici **avant** d'être codé, comme le
+demande le cahier des charges (exigence N7).
 
 ## Environnement
 
-{: .a_modifier }
-> Langage, bibliothèques, comment installer et lancer l'application.
+| | |
+|---|---|
+| **Langages** | HTML, CSS et JavaScript, sans framework |
+| **Hébergement** | Directement dans la mémoire de la console, qui sert la page elle-même |
+| **Côté console** | Point d'accès Wi-Fi, serveur web et WebSocket sur l'ESP32-S3 |
+| **Pour lancer** | Se connecter au Wi-Fi de la console, puis ouvrir son adresse dans le navigateur |
 
-[📁 Code du software]({{ site.gh_edit_repository }}/tree/main/project/software){: .btn }
+[📁 Code du firmware]({{ site.gh_edit_repository }}/tree/main/project/firmware){: .btn }
