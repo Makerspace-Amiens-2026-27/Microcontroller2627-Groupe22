@@ -1,15 +1,15 @@
 ---
 layout: default
 title: "AAAA-MM-JJ : sujet de la séance"
-parent: Prénom Nom
+parent: Étudiant 1
 grand_parent: Journal de bord
 ---
 
 <!--
 Modèle de séance, ce fichier n'apparaît pas sur le site (son nom commence par "_").
-Copiez-le dans votre dossier, renommez la copie avec la date (ex. 2026-09-23.md), puis :
+Copiez-le dans docs/journal/etudiant-1/, renommez la copie avec la date (ex. 2026-09-23.md), puis :
 - title : la date et le sujet de la séance ;
-- parent : EXACTEMENT le titre de votre page étudiant (docs/journal/votre-dossier/index.md).
+- parent : « Étudiant 1 » (le journal commun du binôme).
 -->
 
 # AAAA-MM-JJ : sujet de la séance
