@@ -4,14 +4,14 @@ nav_order: 5
 title: Conception
 has_children: true
 ---
- 
+
 # Conception
- 
+
 La console se découpe en deux parties : la **carte électronique**, qui réunit tous les
 modules autour de la XIAO, et le **firmware**, le code qui tourne dessus.
- 
+
 ## Architecture globale
- 
+
 ```mermaid
 flowchart LR
   USB["USB-C<br/>(alimentation + programmation)"] --> X["XIAO ESP32S3<br/>régulateur 3,3 V intégré"]
@@ -22,7 +22,7 @@ flowchart LR
   X -->|"3V3"| L["LED témoin"]
   X <-.->|"Wi-Fi + WebSocket"| N["Navigateur du joueur 2<br/>(projet Snake)"]
 ```
- 
+
 | Bloc | Rôle |
 |---|---|
 | **XIAO ESP32S3** | Le cerveau : lit les commandes, fait tourner le jeu, pilote l'écran, et créera le point d'accès Wi-Fi |
@@ -33,10 +33,11 @@ flowchart LR
 | **Connecteur I2C** | Réservé pour ajouter un module plus tard (capteur, manette…) |
 | **LED témoin** | S'allume dès que la carte est alimentée |
 | **Navigateur** | Le joueur 2, connecté en Wi-Fi à la console (à faire pendant le projet Snake) |
- 
+
 ## Les pages de conception
- 
+
 - [Électronique](electronique/index.md) : l'architecture électronique et la
   [carte principale](electronique/carte-principale.md) (schéma, rev A, rev B, nomenclature).
 - [Firmware](firmware.md) : l'organisation du code et les programmes de test.
- 
+- [Software](software.md) : la page web du joueur 2 et sa communication avec la console
+  (projet Snake, à venir).
