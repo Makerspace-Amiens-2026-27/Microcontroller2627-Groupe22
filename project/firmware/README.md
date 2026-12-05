@@ -10,7 +10,8 @@ Il se développe avec **VSCode** et l'extension **PlatformIO**
   - `adafruit/Adafruit ST7735 and ST7789 Library` : écran TFT ST7789
 
 Le détail des tests (câblage, résultats, vidéos) est dans le journal de bord :
-[TD microcontrôleur : port série, modules et capteurs](../../docs/journal/etudiant-1/2026-09-23.md).
+[TD microcontrôleur](../../docs/journal/etudiant-1/2026-09-23.md). Les tests de la carte
+soudée sont sur la page [Fabrication et assemblage](../../docs/fabrication/etape-2.md).
 
 ## Organisation
 
@@ -35,6 +36,7 @@ dans `platformio.ini`. Un environnement ne compile qu'un seul fichier.
 
 | Environnement | Fichier | Ce qu'il fait |
 |---|---|---|
+| `blink` | `src/blink.cpp` | Fait clignoter la LED orange de la XIAO (vérifie que la carte se programme) |
 | `serie_teleplot` | `src/serie_teleplot.cpp` | Envoie un sinus et un cosinus sur le port série pour TelePlot |
 | `bouton_niveau` | `src/bouton_niveau.cpp` | Affiche le niveau du bouton (HIGH relâché, LOW appuyé) |
 | `bouton_antirebond` | `src/bouton_antirebond.cpp` | Compte les appuis, un seul événement par appui (anti-rebond 30 ms) |
@@ -46,6 +48,10 @@ dans `platformio.ini`. Un environnement ne compile qu'un seul fichier.
 | `dht11` | `src/dht11.cpp` | Température et humidité du KY-015 (DHT11), format TelePlot |
 | `son_ky037` | `src/son_ky037.cpp` | Volume crête à crête et sortie DO du capteur de son KY-037 |
 | `laser_bouton` | `src/laser_bouton.cpp` | Laser KY-008 qui clignote puis s'allume tant que le bouton est appuyé |
+| `test_carte` | `src/test_carte.cpp` | Test de la carte soudée (étapes 8.1 à 8.3) : LED, SW1, SW2, joystick brut et normalisé |
+
+Si aucun environnement n'est choisi dans la barre du bas, c'est `test_carte` qui est
+compilé (réglage `default_envs` du `platformio.ini`).
 
 ## Brochage
 
