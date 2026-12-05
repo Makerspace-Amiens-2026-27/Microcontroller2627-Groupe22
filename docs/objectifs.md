@@ -6,32 +6,65 @@ title: Objectifs du projet
 
 # Objectifs du projet
 
-{: .a_supprimer }
-> Cette page pose le besoin **avant** toute solution technique : on y dit *quoi*
-> faire, pas *comment*. Répondez aux questions de chaque section, puis supprimez-les.
-> Voir [Définir son besoin et son cahier des charges](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/concepts/definir-son-besoin/).
-
 ## Contexte
 
-{: .a_modifier }
-> D'où vient le projet ? Qui l'a demandé ? Dans quel cadre (cours, concours, commande) ?
+Le projet est le fil rouge de l'**atelier Microcontrôleurs** du MakerSpace d'Amiens
+(UniLaSalle). Les TD construisent la console elle-même : chaque module est d'abord
+testé sur breadboard, puis tous sont réunis sur une carte conçue sous KiCad et
+soudée, sur laquelle tourne un premier Pong. Le projet en binôme ajoute ensuite un
+**Snake multijoueur** sur cette console.
 
 ## Problème et public cible
 
-{: .a_modifier }
-> Quel problème cherchez-vous à résoudre ? Pour qui ? Dans quelles conditions d'utilisation ?
+Faire une console de poche qui se tient à deux mains, avec un jeu jouable à deux :
+
+- le **joueur 1** joue au Snake sur la console, au joystick ;
+- le **joueur 2** n'a pas de manette : il rejoint la partie depuis son téléphone,
+  sur une page web servie par la console. Il ne joue pas au même jeu que le premier
+  (multijoueur asymétrique), et son rôle est à inventer.
 
 ## Cahier des charges
 
-{: .a_modifier }
-> Listez les fonctions attendues avec des critères **mesurables** :
-> **FP** pour une fonction principale (ce que le projet doit faire),
-> **FC** pour une fonction contrainte (ce à quoi il doit s'adapter).
-> Flexibilité : de F0 (impératif) à F3 (négociable). Exemple :
+**FP** : fonction principale (ce que la console doit faire) ·
+**FC** : fonction contrainte (ce à quoi elle doit s'adapter) ·
+flexibilité de **F0** (impératif) à **F3** (négociable).
+
+### La carte de la console
 
 | Fonction | Critère | Niveau attendu | Flexibilité |
 |---|---|---|---|
-| FP1 : trier les déchets | Taux de tri correct | ≥ 80 % sur 20 essais | F1 |
-| FP2 : informer le visiteur | Lisibilité du panneau | Lisible à 2 m | F2 |
-| FC1 : s'alimenter | Autonomie sur batterie | ≥ 4 h | F0 |
-| FC2 : s'intégrer au tapis | Largeur | ≤ 1 m | F0 |
+| FC1 : rester compatible avec le code du TD2 | Brochage | Celui des TD, sans aucun changement | F0 |
+| FC2 : rentrer dans le boîtier | Dimensions | 90 × 50 mm, 4 trous M3 dans les coins | F0 |
+| FC3 : être fabricable | Règles de fabrication | Pistes et isolement ≥ 0,2 mm, CMS en 1206 minimum | F0 |
+| FC4 : être alimentée par l'USB | Tension distribuée | 3,3 V par la XIAO, aucun module en 5 V | F0 |
+| FP1 : afficher le jeu | Écran | Module TFT SPI 14 broches sur connecteur 1 × 14 | F0 |
+| FP2 : être pilotée par le joueur 1 | Commandes | Joystick analogique + 2 boutons sous les pouces | F0 |
+| FP3 : montrer qu'elle est alimentée | LED témoin | Allumée dès que l'USB est branché | F1 |
+| FP4 : accepter un module en plus | Extension | Connecteur I2C 4 broches (3V3, SDA, SCL, GND) | F1 |
+
+### Le jeu sur la console
+
+| Fonction | Critère | Niveau attendu | Flexibilité |
+|---|---|---|---|
+| FP5 : déplacer le serpent (C1) | Grille, cadence, commandes | Case par case, à cadence régulière, au joystick dans les 4 directions | F0 |
+| FP6 : interdire le demi-tour (C2) | Demi-tour | Impossible | F0 |
+| FP7 : faire grandir le serpent (C3) | Nourriture | Sur une case libre ; le serpent grandit et le score augmente | F0 |
+| FP8 : arrêter la partie (C4) | Collisions | Fin de partie sur un mur ou sur son propre corps | F0 |
+| FP9 : gérer les écrans (C5) | Machine à états | Au moins un écran d'attente, la partie et un écran de fin | F0 |
+| FC5 : ne pas scintiller (C6) | Affichage | On ne redessine que ce qui change | F0 |
+| FC6 : ne jamais bloquer (C7) | Boucle principale | Aucun `delay()` : jeu, écran et réseau avancent ensemble | F0 |
+| FC7 : tourner sur la carte (C8) | Démonstration | Sur la carte soudée, pas sur breadboard | F0 |
+
+### Le joueur du navigateur
+
+| Fonction | Critère | Niveau attendu | Flexibilité |
+|---|---|---|---|
+| FC8 : être autonome (N1) | Réseau | La console crée son point d'accès Wi-Fi et sert la page, sans Internet | F0 |
+| FP10 : échanger en temps réel (N2) | Communication | WebSocket dans les deux sens | F0 |
+| FP11 : donner un vrai rôle au joueur 2 (N3) | Gameplay | Rôle différent du joueur 1, qui change réellement la partie | F0 |
+| FP12 : informer le joueur 2 (N4) | Page web | Au minimum la phase de jeu et le score | F0 |
+| FC9 : rester l'arbitre (N5) | Robustesse | La console valide chaque demande et ignore les messages invalides | F0 |
+| FC10 : survivre à une déconnexion (N6) | Robustesse | Déconnexion prévue par la machine à états, reconnexion automatique | F0 |
+| FC11 : documenter le protocole (N7) | Documentation | Liste des messages écrite avant d'être codée | F0 |
+
+La vérification de chaque critère est sur la page [Tests et résultats](tests.md).
