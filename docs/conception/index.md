@@ -4,33 +4,39 @@ nav_order: 5
 title: Conception
 has_children: true
 ---
-
+ 
 # Conception
-
-{: .a_supprimer }
-> **Une page par sous-système, pas une seule page pour toute la conception.**
-> Ce template propose un découpage par domaine (mécanique, électronique,
-> firmware, software) avec un exemple de sous-système dans les deux premiers. Adaptez-le à votre projet :
-> - dupliquez une page d'exemple pour chaque sous-système (pince, châssis, carte capteurs…) ;
-> - renommez ou supprimez les domaines qui ne vous concernent pas ;
-> - si votre projet s'y prête mieux, découpez d'abord par sous-système, puis par domaine.
->
-> Une sous-page se déclare avec `parent:` (et `grand_parent:` au niveau en dessous)
-> dans son en-tête : inspirez-vous des pages d'exemple.
-
+ 
+La console se découpe en deux parties : la **carte électronique**, qui réunit tous les
+modules autour de la XIAO, et le **firmware**, le code qui tourne dessus.
+ 
 ## Architecture globale
-
-{: .a_modifier }
-> Présentez le projet découpé en sous-systèmes : un schéma bloc (image) et une phrase
-> par bloc suffisent. Qui communique avec qui ? Qu'est-ce qui alimente quoi ?
-> Exemple : le schéma ci-dessous est écrit en texte avec [Mermaid](https://mermaid.js.org/) :
-> modifiez-le directement dans le fichier, ou remplacez-le par une image réalisée
-> avec l'outil de votre choix (draw.io, Inkscape, papier scanné…).
-
+ 
 ```mermaid
-graph LR
-    Batterie[Batterie] --> Carte[Carte principale]
-    Capteur[Capteur de couleur] --> Carte
-    Carte --> Moteur[Moteur du trieur]
-    Carte <-->|Bluetooth| Appli[Application mobile]
+flowchart LR
+  USB["USB-C<br/>(alimentation + programmation)"] --> X["XIAO ESP32S3<br/>régulateur 3,3 V intégré"]
+  J["Joystick<br/>2 axes + bouton"] -->|"ADC D0, D1 · D2"| X
+  B["Boutons SW1, SW2"] -->|"D5, D6"| X
+  X -->|"SPI D7 à D10"| E["Écran TFT ST7789<br/>240 × 320"]
+  X ---|"I2C D3, D4"| I["Connecteur I2C<br/>(extension)"]
+  X -->|"3V3"| L["LED témoin"]
+  X <-.->|"Wi-Fi + WebSocket"| N["Navigateur du joueur 2<br/>(projet Snake)"]
 ```
+ 
+| Bloc | Rôle |
+|---|---|
+| **XIAO ESP32S3** | Le cerveau : lit les commandes, fait tourner le jeu, pilote l'écran, et créera le point d'accès Wi-Fi |
+| **USB-C** | Alimente la console en 5 V et sert à la programmer ; la XIAO en tire le 3,3 V pour toute la carte |
+| **Joystick** | Deux potentiomètres lus par l'ADC (axes X et Y), plus un bouton quand on enfonce le stick |
+| **SW1, SW2** | Deux boutons poussoirs reliés à GND, lus avec le tirage interne de la XIAO |
+| **Écran TFT** | Affiche le jeu, piloté en SPI (le signal le plus rapide de la carte) |
+| **Connecteur I2C** | Réservé pour ajouter un module plus tard (capteur, manette…) |
+| **LED témoin** | S'allume dès que la carte est alimentée |
+| **Navigateur** | Le joueur 2, connecté en Wi-Fi à la console (à faire pendant le projet Snake) |
+ 
+## Les pages de conception
+ 
+- [Électronique](electronique/index.md) : l'architecture électronique et la
+  [carte principale](electronique/carte-principale.md) (schéma, rev A, rev B, nomenclature).
+- [Firmware](firmware.md) : l'organisation du code et les programmes de test.
+ 
