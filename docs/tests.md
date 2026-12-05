@@ -6,69 +6,91 @@ title: Tests et résultats
 
 # Tests et résultats
 
-{: .a_supprimer }
-> Cette page apporte la **preuve** que votre projet répond au cahier des charges.
-> Reprenez les critères de la page **Objectifs du projet** et écrivez un protocole
-> de test pour chacun, puis notez les résultats, **y compris les échecs**.
-> Voir [Documenter les tests et résultats](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/tutorials/documenter-tests-resultats/).
+Cette page reprend les critères de la page [Objectifs du projet](objectifs.md) et montre
+comment chacun est vérifié. Les tests sont faits dans l'ordre où la console se
+construit : les modules seuls, puis la carte, puis le jeu.
 
 ## Synthèse
 
-{: .a_modifier }
-> Un tableau récapitulatif des critères testés. Exemple :
+| Partie | Ce qui est vérifié | État |
+|---|---|---|
+| Modules sur breadboard (TD2) | Bouton, joystick, buzzer, écran, puis les quatre ensemble | ✅ 8 tests sur 8 |
+| Capteurs en plus | DHT11, capteur de son KY-037, laser KY-008 | ✅ 4 tests sur 4 |
+| Conception de la carte (TD3) | ERC du schéma (validation 1), DRC du routage (validation 2) | ✅ Validé par l'encadrant |
+| Carte soudée (TD4) | Alimentation, LED, boutons, joystick | ✅ Jusqu'à l'étape 8.3 |
+| Carte soudée (TD4) | Écran, test global | ⏳ À faire |
+| Jeu sur la console | Exigences C1 à C8 | ⏳ Projet Snake |
+| Joueur du navigateur | Exigences N1 à N7 | ⏳ Projet Snake |
 
-| Critère | Attendu | Mesuré | Validé |
+## Modules sur breadboard (TD2)
+
+Chaque module est testé seul, avec son propre programme. Le détail (câblage, code,
+vidéos) est dans le [journal de bord](journal/etudiant-1/2026-09-23.md).
+
+| Test | Attendu | Mesuré | Validé |
 |---|---|---|---|
-| Taux de tri correct | ≥ 80 % sur 20 essais | 85 % | ✅ |
-| Autonomie sur batterie | ≥ 4 h | 3 h 30 | ❌ |
+| Port série / TelePlot | Courbes sin et cos affichées | ~200 valeurs/s sur COM3 à 115200 bauds | ✅ |
+| Bouton : niveau à l'appui | LOW ou HIGH | LOW à l'appui, HIGH relâché | ✅ |
+| Bouton : anti-rebond | 1 seul événement par appui | 1 ligne « Appui n°… » par appui | ✅ |
+| Joystick : centre au repos | Proche de 2048 | x ≈ 1930, y ≈ 1950 | ✅ |
+| Joystick : normalisation | 0 au repos, -1 et +1 aux butées | 0.00 / -1.00 / +1.00 | ✅ |
+| Buzzer | Actif ou passif | Passif : il joue la gamme avec `tone()` | ✅ |
+| Écran : affichage | « PONG », rectangle et disque | OK après `invertDisplay(false)` | ✅ |
+| Test des 4 modules | Point qui suit le joystick, bip à l'appui | Pas de traînée, bip sans ralentissement | ✅ |
+| DHT11 | Température et humidité cohérentes | 23,2 à 23,7 °C / 63 à 65 % | ✅ |
+| KY-037 : volume | Pic quand il y a du bruit | ~150 en silence, jusqu'à ~960 | ✅ |
+| KY-037 : sortie DO | Change d'état au-dessus du seuil | HIGH en silence, LOW sur un bruit | ✅ |
+| KY-008 + bouton | Laser allumé tant que le bouton est appuyé | OK | ✅ |
 
-## Test : taux de tri correct
+## Conception de la carte (TD3)
 
-{: .a_modifier }
-> Exemple de protocole : dupliquez cette section pour chaque critère testé.
+| Vérification | Critère | Résultat |
+|---|---|---|
+| ERC du schéma | Aucune erreur, avertissements compris | ✅ Validation 1 obtenue |
+| Brochage | Identique au TD2 | ✅ Aucune broche changée |
+| DRC du routage | Aucune erreur, aucune connexion en attente | ✅ Validation 2 obtenue |
+| Contraintes de fabrication | 90 × 50 mm, 4 trous M3, pistes et isolement ≥ 0,2 mm | ✅ Rev A et rev B |
 
-**Critère visé :** ≥ 80 % sur 20 essais (voir le cahier des charges).
+Le détail des deux révisions est sur la page
+[Carte principale](conception/electronique/carte-principale.md).
 
-**Méthode :** déposer 20 déchets connus un par un, noter la catégorie détectée.
+## Carte soudée (TD4)
 
-**Conditions :** éclairage de la salle d'exposition, température ambiante.
+**Méthode :** les tests de la page [Étape 2 : tester la carte](fabrication/etape-2.md),
+dans l'ordre : hors tension au multimètre, mise sous tension, puis nos programmes du TD2
+sur la carte (`blink`, puis `test_carte`).
 
-| Essai | Déchet réel | Détection | Correct ? |
-|---|---|---|---|
-| 1 | Plastique | Plastique | ✅ |
-| 2 | Verre | Métal | ❌ |
-| … | … | … | … |
+| Test | Attendu | Validé |
+|---|---|---|
+| Continuité 3V3 / GND | Pas de court-circuit | ✅ |
+| LED témoin | Allumée dès l'USB branché | ✅ |
+| Tension 3V3 | 3,3 V ± 0,1 V | ✅ |
+| SDA et SCL au repos | 3,3 V | ✅ |
+| 8.1 Téléversement | LED orange qui clignote | ✅ |
+| 8.2 SW1 (D5) et SW2 (D6) | HIGH au repos, LOW appuyé, 1 appui = 1 message | ✅ |
+| 8.3 Joystick | Au repos X ≈ 1880 à 1900, Y ≈ 1870 à 1913 ; 0 / 4095 aux butées ; 0 / -1 / +1 une fois normalisé | ✅ |
+| 8.4 Écran | « PONG », un rectangle et un disque | ⏳ |
+| 8.5 Test global | Le point suit le joystick | ⏳ |
 
-**Résultat :**
+## Jeu et joueur du navigateur (projet Snake)
 
-$$
-\tau = \frac{n_{\text{corrects}}}{n_{\text{essais}}} = \frac{17}{20} = 85\,\%
-$$
+Ces exigences seront vérifiées une par une pendant le projet, puis lors de la
+démonstration finale.
 
-Critère atteint. Les 3 erreurs concernent des bouteilles en verre teinté.
-
-## Test : autonomie sur batterie
-
-{: .a_modifier }
-> Les formules s'écrivent en LaTeX entre `$$` : seules sur leur ligne (avec une
-> ligne vide avant et après) elles sont centrées, dans une phrase elles restent
-> dans le texte. Le `$` simple ne fonctionne **pas** sur le site.
-
-Avec une batterie de capacité $$C = 2000\ \text{mAh}$$ et un courant moyen
-mesuré de $$I_{\text{moy}} = 570\ \text{mA}$$, l'autonomie théorique vaut :
-
-$$
-t = \frac{C}{I_{\text{moy}}} = \frac{2000}{570} \approx 3{,}5\ \text{h}
-$$
-
-Mesurée : 3 h 30, critère non atteint (≥ 4 h). Piste : mise en veille du capteur
-entre deux déchets.
-
-{% include graphique.html csv="assets/data/decharge-batterie.csv" titre="Décharge de la batterie" y="Tension (V)" %}
-
-{: .a_modifier }
-> Le graphique est tracé à partir du fichier `docs/assets/data/decharge-batterie.csv` :
-> première colonne pour l'axe X, une colonne par courbe, les noms des colonnes
-> servent de légende. Exportez vos mesures en CSV (tableur, moniteur série…),
-> placez le fichier dans `docs/assets/data/` et changez le nom dans l'include.
-> Options : `type="bar"` pour un histogramme, `type="scatter"` pour des points seuls.
+| Exigence | Critère | État |
+|---|---|---|
+| C1 | Serpent sur une grille, cadence régulière, 4 directions au joystick | ⏳ |
+| C2 | Pas de demi-tour | ⏳ |
+| C3 | Nourriture sur une case libre, le serpent grandit, le score augmente | ⏳ |
+| C4 | Fin de partie sur un mur ou sur le corps | ⏳ |
+| C5 | Écran d'attente, partie, écran de fin (machine à états) | ⏳ |
+| C6 | Pas de scintillement | ⏳ |
+| C7 | Aucun `delay()` dans la boucle principale | ⏳ |
+| C8 | Démonstration sur la carte soudée | ⏳ |
+| N1 | Point d'accès Wi-Fi et page servis par la console | ⏳ |
+| N2 | WebSocket dans les deux sens | ⏳ |
+| N3 | Rôle différent du joueur 1, qui change la partie | ⏳ |
+| N4 | Phase de jeu et score affichés sur la page | ⏳ |
+| N5 | La console valide chaque demande, ignore les messages invalides | ⏳ |
+| N6 | Déconnexion prévue, reconnexion automatique | ⏳ |
+| N7 | Protocole documenté avant d'être codé | ⏳ |
