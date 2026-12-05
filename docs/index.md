@@ -5,57 +5,64 @@ title: Accueil
 permalink: /
 ---
 
-{: .a_supprimer }
-> Ce site est le **template de documentation** de votre projet. Tout ce qui est
-> marqué « À modifier » est un exemple à remplacer par votre contenu, tout ce qui
-> est marqué « À supprimer » est une consigne à retirer avant le rendu final.
->
-> Le découpage des pages est un **point de départ** : ajoutez, renommez, divisez
-> les pages selon les besoins de votre projet.
->
-> Les guides pour prendre en main ce template sont sur le
-> [site de documentation du MakerSpace](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/).
+# Console Snake multijoueur
+{: .fs-9 }
 
-# Nom du projet
+Une console de jeu portable façon Game Boy, construite autour d'une **XIAO ESP32S3** :
+un écran couleur, un joystick et deux boutons sur une carte électronique qu'on a
+conçue sous KiCad, puis soudée. Le but final : un **Snake à deux joueurs**, un sur la
+console et l'autre sur son téléphone, relié en Wi-Fi.
+{: .fs-6 .fw-300 }
 
-{: .a_modifier }
-> Remplacez le titre ci-dessus et le texte ci-dessous par une présentation de votre projet.
+[Repo GitHub]({{ site.gh_edit_repository }}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[La carte électronique](conception/electronique/carte-principale.md){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Journal de bord](journal/index.md){: .btn .fs-5 .mb-4 .mb-md-0 }
 
-Décrivez ici en quelques lignes l'objectif de votre projet. Quel est son but ?
-À qui est-il destiné ? Quel problème cherche-t-il à résoudre ?
+---
 
-[Notre repo GitHub]({{ site.gh_edit_repository }}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[Notre projet sur Onshape](https://cad.onshape.com/){: .btn .fs-5 .mb-4 .mb-md-0 }
+## Le projet en bref
 
-{: .a_modifier }
-> Remplacez le lien du bouton « Onshape » par le lien de partage de votre document.
-> Le bouton « repo GitHub » utilise l'adresse renseignée dans `docs/_config.yml`.
+| | |
+|---|---|
+| **Cadre** | Atelier Microcontrôleurs, MakerSpace d'Amiens (UniLaSalle) |
+| **Équipe** | Groupe 22 : Maxence DUHAMEL et Romain DELLIEUX, en binôme |
+| **Carte** | Seeed Studio XIAO ESP32S3 Plus (framework Arduino, VSCode + PlatformIO) |
+| **Console** | Écran TFT 240 × 320 (ST7789, SPI), joystick analogique, 2 boutons, connecteur I2C |
+| **Jeu final** | Snake sur la console, second joueur dans un navigateur en Wi-Fi et WebSocket |
 
-## Le projet en 3D
+## Où on en est
 
-{% include model3d.html src="assets/models/Otto.glb" alt="Modèle 3D du robot Otto" %}
+| Étape | Contenu | État |
+|---|---|---|
+| TD1 | Chaîne d'outils, premier programme, port série | ✅ Terminé |
+| TD2 | Modules de la mallette sur breadboard : bouton, joystick, buzzer, écran | ✅ Terminé |
+| TD3 | Conception de la carte sous KiCad : schéma (validation 1) et routage (validation 2) | ✅ Validé |
+| TD4 | Soudure de la carte finale et tests (jusqu'au joystick, étape 8.3) | 🔄 En cours |
+| TD4 | Test de l'écran sur la carte, puis le Pong | ⏳ À venir |
+| Projet | Snake multijoueur (console + navigateur) | ⏳ À venir |
 
-{: .a_modifier }
-> Exportez votre assemblage au format **GLB** (glTF binaire) depuis Onshape
-> (clic droit sur l'onglet de l'assemblage > Exporter), placez-le dans `docs/assets/models/`,
-> remplacez `Otto.glb` ci-dessus par le nom de votre fichier, puis supprimez `Otto.glb`.
-> Gardez le fichier sous **25 Mo**.
+## Ce qu'on a déjà
 
-## Poster
+- **Les modules testés un par un** sur breadboard, avec un programme par test, des
+  vidéos et les résultats : voir le [journal de bord](journal/index.md).
+- **La carte de la console**, conçue sous KiCad en deux révisions : une rev A sur deux
+  couches, puis une rev B optimisée sur une seule couche, sans aucun via. Le schéma et
+  les deux PCB sont consultables en direct sur la page
+  [Carte principale](conception/electronique/carte-principale.md).
+- **La carte finale soudée**, en cours de test avec nos programmes du TD2 :
+  voir [Fabrication et assemblage](fabrication/index.md).
+- **Le code de test**, rangé dans un seul projet PlatformIO :
+  [Firmware](conception/firmware.md).
 
-![Poster du projet](assets/images/poster.jpg)
+## Architecture de la console
 
-{: .a_modifier }
-> Remplacez `docs/assets/images/poster.jpg` par votre poster (image de moins de **2 Mo**).
-
-## Vidéo
-
-<video src="assets/images/intro_amiens.mp4" controls title="Présentation du projet" style="width: 100%;"></video>
-
-{: .a_modifier }
-> Remplacez `docs/assets/images/intro_amiens.mp4` par votre vidéo :
-> - 1 min 30 au format vertical ;
-> - présentation du projet, fonctionnement, vues du prototype, conclusion ;
-> - moins de **25 Mo** (exportez en 720p, par exemple avec HandBrake).
->
-> Voir [Créer le poster et la vidéo de présentation](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/tutorials/poster-video-presentation/).
+```mermaid
+flowchart LR
+  USB["USB-C"] -->|"5 V"| X["XIAO ESP32S3"]
+  J["Joystick"] -->|"ADC : D0, D1<br/>bouton : D2"| X
+  B["SW1, SW2"] -->|"D5, D6"| X
+  X -->|"SPI : D7 à D10"| E["Écran TFT"]
+  X ---|"I2C : D3, D4"| I["Connecteur I2C"]
+  X -->|"3V3"| L["LED témoin"]
+  X <-.->|"Wi-Fi + WebSocket<br/>(projet Snake)"| N["Navigateur<br/>du joueur 2"]
+```
