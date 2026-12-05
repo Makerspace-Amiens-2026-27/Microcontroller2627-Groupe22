@@ -33,6 +33,42 @@ Il est toujours à jour : à chaque fois qu'on pousse le projet KiCad dans
 
 {% include kicad.html src="assets/kicad/projet-maker.kicad_sch" controles="full" hauteur="600px" %}
 
+## Brochage
+
+C'est le brochage des TD : il n'a pas changé entre la breadboard et la carte, donc un
+programme du TD2 tourne tel quel sur la console.
+
+| Broche XIAO | Signal | Relié à |
+|---|---|---|
+| D0 | Joystick, axe X | Broche « Horizontal » du joystick (SW3) |
+| D1 | Joystick, axe Y | Broche « Vertical » du joystick |
+| D2 | Joystick, bouton | Broche « Select » du joystick, vers GND |
+| D3 | I2C : SDA | J2 broche 2, tirage par R1 |
+| D4 | I2C : SCL | J2 broche 3, tirage par R2 |
+| D5 | Bouton SW1 (gauche) | SW1, vers GND |
+| D6 | Bouton SW2 (droite) | SW2, vers GND |
+| D7 | Écran : RESET | J1 broche 4 |
+| D8 | Écran : DC | J1 broche 5 |
+| D9 | Écran : SCK | J1 broche 7 |
+| D10 | Écran : MOSI | J1 broche 6 |
+| 3V3 | Alimentation | J1 broches 1 (VCC) et 8 (rétroéclairage), J2 broche 1, joystick, LED |
+| GND | Masse | J1 broches 2 et 3 (CS à GND), J2 broche 4, joystick, boutons |
+
+Les broches 9 à 14 de l'écran (MISO et dalle tactile) ne sont pas utilisées et ont un
+marqueur de non-connexion dans le schéma.
+
+## Choix de conception
+
+| Point | Choix | Pourquoi |
+|---|---|---|
+| **Boutons** | Pas de résistance de tirage externe | On active le tirage interne de la XIAO (`INPUT_PULLUP`) : la broche est à HIGH au repos et passe à LOW quand on appuie |
+| **Broche D6** | Pas de résistance en série (choix validé par l'encadrant) | D6 est aussi la sortie TX de l'UART0, qui émet au démarrage. Si SW2 est appuyé pendant ce court instant, la sortie est reliée directement à GND. Comme ça n'arrive qu'en appuyant au boot, on a gardé le schéma simple ; la carte finale fournie par l'encadrant ajoute une résistance de 1 kΩ pour supprimer ce risque |
+| **Bus I2C** | R1 et R2 de 4,7 kΩ entre SDA/SCL et 3V3, près de J2 | L'I2C a des sorties à drain ouvert : sans tirage, les lignes ne remontent jamais à 1. 4,7 kΩ est la valeur classique en 3,3 V pour un bus court à 100 kHz |
+| **LED témoin** | R3 de 150 Ω en série | $$I = \frac{3{,}3 - 2{,}0}{150} \approx 8{,}7\ \text{mA}$$ pour une LED rouge (environ 2 V à ses bornes) : bien visible, et largement sous le maximum de la LED |
+| **Découplage** | 100 nF près de la XIAO (C1), de l'écran (C2) et du joystick (C3), plus 10 µF (C4) | Le 100 nF filtre les parasites rapides au plus près de chaque alimentation ; le 10 µF fait réserve pour les pics de courant (Wi-Fi, rétroéclairage) |
+| **Joystick** | Alimenté en 3V3, jamais en 5 V | Ses sorties vont directement sur l'ADC : en 5 V, elles dépasseraient les 3,3 V que l'ESP32-S3 supporte et pourraient abîmer la puce |
+| **CS de l'écran** | Relié à GND | L'écran est seul sur le bus SPI : on économise une broche. En contrepartie, le code doit utiliser le `SPI_MODE3` |
+
 ## PCB
 
 On a fait deux révisions du PCB. La rev A est notre premier routage, sur deux couches.
