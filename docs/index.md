@@ -37,8 +37,8 @@ console et l'autre sur son téléphone, relié en Wi-Fi.
 | TD1 | Chaîne d'outils, premier programme, port série | ✅ Terminé |
 | TD2 | Modules de la mallette sur breadboard : bouton, joystick, buzzer, écran | ✅ Terminé |
 | TD3 | Conception de la carte sous KiCad : schéma (validation 1) et routage (validation 2) | ✅ Validé |
-| TD4 | Soudure de la carte finale et tests (jusqu'au joystick, étape 8.3) | 🔄 En cours |
-| TD4 | Test de l'écran sur la carte, puis le Pong | ⏳ À venir |
+| TD4 | Soudure de la carte finale et tests | ✅ Terminé |
+| TD5 | Pong sur la carte, console montée dans son boîtier | ✅ Terminé |
 | Projet | Snake multijoueur (console + navigateur) | ⏳ À venir |
 
 ## Ce qu'on a déjà
@@ -49,10 +49,15 @@ console et l'autre sur son téléphone, relié en Wi-Fi.
   couches, puis une rev B optimisée sur une seule couche, sans aucun via. Le schéma et
   les deux PCB sont consultables en direct sur la page
   [Carte principale](conception/electronique/carte-principale.md).
-- **La carte finale soudée**, en cours de test avec nos programmes du TD2 :
+- **La carte finale soudée et testée**, puis montée dans son boîtier :
   voir [Fabrication et assemblage](fabrication/index.md).
-- **Le code de test**, rangé dans un seul projet PlatformIO :
+- **Un Pong qui tourne sur la console**, avec une machine à états, des collisions
+  fiables et un affichage sans scintillement, plus tous nos programmes de test :
   [Firmware](conception/firmware.md).
+
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin:1rem 0;">
+<figure style="flex:1 1 240px;max-width:320px;margin:0;"><img src="{{ '/assets/images/pong-en-jeu.jpg' | relative_url }}" alt="La console montée, en pleine partie de Pong" style="width:100%;border-radius:4px;"><figcaption style="font-size:0.85em;opacity:0.8;">La console montée, en pleine partie de Pong</figcaption></figure>
+</div>
 
 ## Architecture de la console
 
