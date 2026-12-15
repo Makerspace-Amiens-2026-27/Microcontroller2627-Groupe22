@@ -23,12 +23,21 @@ firmware/
 │   ├── include/
 │   │   └── config.h      brochage de la console (toutes les broches)
 │   └── src/              un fichier par programme de test
-└── pong/                 Pong 1 joueur sur la carte soudée
-    ├── platformio.ini    environnement pong
+├── pong/                 Pong 1 joueur sur la carte soudée
+│   ├── platformio.ini    environnement pong
+│   ├── include/
+│   │   └── config.h      brochage de la carte + réglages du jeu
+│   └── src/
+│       └── main.cpp      le jeu
+└── snake/                Snake du projet, découpé en modules
+    ├── platformio.ini    environnement snake
     ├── include/
-    │   └── config.h      brochage de la carte + réglages du jeu
+    │   └── config.h      brochage, grille, vitesse, joystick
     └── src/
-        └── main.cpp      le jeu
+        ├── main.cpp         la boucle : entrées, jeu, affichage
+        ├── input.h/.cpp     joystick et boutons
+        ├── game.h/.cpp      grille, serpent, pommes, score, machine à états
+        └── renderer.h/.cpp  tout l'affichage
 ```
 
 Dans chaque projet, toutes les broches sont dans `include/config.h` : si le câblage
@@ -75,6 +84,20 @@ compilé (réglage `default_envs` du `platformio.ini`).
 - Si la raquette part du mauvais côté sur une autre carte, changer
   `JOYSTICK_X_DIRECTION` en haut de `main.cpp` (`-1.0f` sur la nôtre).
 
+## Le Snake
+
+`snake/` : le Snake du projet, expliqué sur la page
+[Firmware](../../docs/conception/firmware.md). Jalon 1 : mode solo complet, sans réseau.
+
+- **Commandes :** joystick pour diriger le serpent (et choisir le mode dans le menu),
+  appui sur le stick ou SW1 pour lancer une partie et revenir au menu.
+- **Au démarrage :** ne pas toucher au joystick, c'est le moment de la calibration.
+- **Moniteur série (115200) :** changements de phase (`Menu -> Partie`), virages,
+  pommes mangées et cause de la fin de partie.
+- **Réglages :** taille de la grille, vitesse du serpent, longueur de départ et sens des
+  axes du joystick dans `snake/include/config.h`. Le mode duo s'activera avec
+  `DUO_AVAILABLE` quand le réseau sera prêt (jalon 2).
+
 ## Brochage
 
 | Module | Broche XIAO |
@@ -91,11 +114,12 @@ compilé (réglage `default_envs` du `platformio.ini`).
 
 ## Compiler et téléverser
 
-1. Dans VSCode, ouvrez le dossier `firmware/tests-modules/` ou `firmware/pong/`
-   (`File > Open Folder`), pas la racine du repo : sinon PlatformIO ne détecte pas le
-   projet.
+1. Dans VSCode, ouvrez le dossier `firmware/tests-modules/`, `firmware/pong/` ou
+   `firmware/snake/` (`File > Open Folder`), pas la racine du repo : sinon PlatformIO
+   ne détecte pas le projet.
 2. Pour les tests, cliquez sur le nom de l'environnement (`env:...`) dans la barre du
-   bas et choisissez le programme. Le Pong n'a qu'un environnement, `pong`.
+   bas et choisissez le programme. Le Pong et le Snake n'ont qu'un environnement chacun
+   (`pong`, `snake`).
 3. Branchez la carte en USB.
 4. Dans la barre du bas : **✓** pour compiler, **→** pour téléverser, **🔌** pour ouvrir
    le moniteur série (ou **Upload and Monitor** dans le menu PlatformIO).
