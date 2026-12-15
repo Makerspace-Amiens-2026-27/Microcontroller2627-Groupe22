@@ -15,4 +15,4 @@ Maxence DUHAMEL et Romain DELLIEUX.
 
 | Page | Contenu |
 |---|---|
-| [TD microcontrôleur : modules, carte et soudure](etudiant-1/2026-09-23.md) | TD1 à TD4 : port série, modules et capteurs, conception de la carte (rev A et rev B), soudure et tests jusqu'à l'étape 8.3 |
+| [TD microcontrôleur : modules, carte, soudure et Pong](etudiant-1/2026-09-23.md) | TD1 à TD5 : port série, modules et capteurs, conception de la carte (rev A et rev B), soudure et tests, Pong et boîtier |
