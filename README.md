@@ -14,7 +14,8 @@ Projet de l'atelier Microcontrôleurs du MakerSpace d'Amiens (UniLaSalle).
 
 - [x] TD1 et TD2 : modules de la mallette testés sur breadboard
 - [x] TD3 : carte conçue sous KiCad (rev A sur 2 couches, rev B sur 1 couche), validations 1 et 2
-- [ ] TD4 : carte soudée et testée (fait jusqu'au joystick, reste l'écran), puis Pong
+- [x] TD4 : carte finale soudée et testée
+- [x] TD5 : Pong sur la carte, console montée dans son boîtier
 - [ ] Projet : Snake multijoueur
 
 ## Équipe 22
