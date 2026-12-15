@@ -165,6 +165,13 @@ Toutes les 16 ms, `loop()` fait trois choses, toujours dans le même ordre :
 Un quadrillage gris très foncé aide à se repérer sans gêner la lecture. Il est dessiné
 une seule fois par partie, sur la marge d'un pixel que laisse chaque case.
 
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin:1rem 0;">
+<figure style="flex:1 1 200px;max-width:260px;margin:0;"><img src="{{ '/assets/images/snake-menu.jpg' | relative_url }}" alt="Le menu : SOLO, et DUO grisé jusqu'au jalon 2" style="width:100%;border-radius:4px;"><figcaption style="font-size:0.85em;opacity:0.8;">Le menu : SOLO, et DUO grisé jusqu'au jalon 2</figcaption></figure>
+<figure style="flex:1 1 200px;max-width:260px;margin:0;"><img src="{{ '/assets/images/snake-partie-1.jpg' | relative_url }}" alt="En partie : score et record dans le bandeau" style="width:100%;border-radius:4px;"><figcaption style="font-size:0.85em;opacity:0.8;">En partie : score et record dans le bandeau</figcaption></figure>
+<figure style="flex:1 1 200px;max-width:260px;margin:0;"><img src="{{ '/assets/images/snake-partie-2.jpg' | relative_url }}" alt="Le serpent tourne au joystick, la pomme est en rouge" style="width:100%;border-radius:4px;"><figcaption style="font-size:0.85em;opacity:0.8;">Le serpent tourne au joystick, la pomme est en rouge</figcaption></figure>
+<figure style="flex:1 1 200px;max-width:260px;margin:0;"><img src="{{ '/assets/images/snake-partie-3.jpg' | relative_url }}" alt="Le quadrillage léger pour se repérer" style="width:100%;border-radius:4px;"><figcaption style="font-size:0.85em;opacity:0.8;">Le quadrillage léger pour se repérer</figcaption></figure>
+</div>
+
 ### La grille
 
 L'écran (240 × 320 en portrait) est découpé en cases de **12 px**, sous le bandeau de
@@ -255,6 +262,40 @@ modifiables que par `game.cpp`.
   rapport à l'écran, donc les deux axes sont inversés. On règle ça avec
   `JOYSTICK_X_DIRECTION` et `JOYSTICK_Y_DIRECTION` (à `-1.0f`) dans `config.h`.
 
+### Problème résolu : le jeu lagge sur l'USB d'un PC
+{: #probleme-lag }
+
+**Le symptôme.** Branchée sur le port USB-A d'un ordinateur, la console laggait
+énormément : le serpent se figeait, surtout dans les virages. Branchée sur un chargeur
+secteur, le même programme marchait parfaitement.
+
+**Les pistes.** L'encadrant a d'abord pensé à un problème de consommation : un code
+trop gourmand, et un port USB de PC qui ne fournirait pas assez de courant. On a gardé
+cette piste, mais un détail ne collait pas : le lag arrivait **pile au moment des
+virages et des pommes**, c'est-à-dire quand le programme écrit un message au moniteur
+série. Avec un problème de courant, le lag n'aurait aucune raison d'arriver à ces
+moments-là.
+
+**La cause.** Sur la XIAO ESP32S3, `Serial` passe par l'USB natif de la puce. Quand la
+carte est branchée sur un PC, elle voit un ordinateur en face. Si aucun moniteur série
+n'est ouvert pour lire les messages, le tampon d'envoi se remplit, et chaque
+`Serial.printf()` **attend jusqu'à 100 ms** que le PC le vide. Le jeu est bloqué
+pendant ce temps : c'est le lag. Sur un chargeur, il n'y a pas d'ordinateur en face,
+la carte le voit et n'attend pas : d'où le jeu fluide. C'est un problème connu des
+ESP32-S3 avec l'USB natif.
+
+**La solution.** On a corrigé les deux pistes :
+
+| Correction | Comment | Effet |
+|---|---|---|
+| Port série non bloquant | `Serial.setTxTimeoutMs(0)` avant `Serial.begin()` | Si personne ne lit, le message est jeté tout de suite au lieu d'attendre : la boucle ne se bloque plus |
+| Moins de messages | Seulement les virages, les pommes et la fin de partie, sans coordonnées ; `DEBUG_SERIAL` dans `config.h` pour tout couper | Moins de choses à envoyer à chaque image |
+| Moins de consommation | `setCpuFrequencyMhz(160)` au lieu des 240 MHz par défaut | Le processeur consomme moins ; 160 MHz reste largement assez pour le jeu et pour le Wi-Fi du jalon 2 |
+
+**Résultat.** Le jeu est fluide sur l'USB du PC comme sur secteur, avec ou sans
+moniteur série ouvert. La leçon pour la suite : dans un jeu, **rien ne doit pouvoir
+bloquer la boucle**, même pas un message de debug (exigence C7).
+
 ## Les principes qu'on applique partout
 
 ```mermaid
@@ -274,6 +315,9 @@ flowchart LR
   au lieu de repeindre tout l'écran à chaque image.
 - **`delay(1500)` après `Serial.begin()`** : avec l'USB natif, le port disparaît à chaque
   redémarrage, et sans ce délai on perd les premiers messages.
+- **Un port série qui ne bloque jamais** (`Serial.setTxTimeoutMs(0)`) et peu de
+  messages : sinon, branchée sur un PC sans moniteur ouvert, la console attend à chaque
+  message et le jeu lagge (voir le problème résolu dans la partie Snake).
 
 ## Compiler et téléverser
 
