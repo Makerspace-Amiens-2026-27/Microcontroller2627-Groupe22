@@ -7,7 +7,7 @@ automatiquement sur le site à chaque publication.
 | Dossier | Contenu |
 |---|---|
 | [`ecad/`](ecad/) | Conception électronique : projets KiCad de la carte (rev A et rev B) |
-| [`firmware/`](firmware/) | Code embarqué : programmes de test des modules et de la carte soudée (PlatformIO) |
+| [`firmware/`](firmware/) | Code embarqué : programmes de test des modules et de la carte soudée, puis le Pong (PlatformIO) |
 
 **Noms de fichiers :** pas d'espaces ni d'accents (`support-moteur.step`, pas
 `Support Moteur.step`), ils cassent les liens du site.
