@@ -20,8 +20,8 @@ construit : les modules seuls, puis la carte, puis le Pong, puis le Snake.
 | Carte soudée (TD4) | Alimentation, LED, boutons, joystick, écran | ✅ Toutes les étapes |
 | Pong (TD5) | Cycle complet, collisions, score, vies, affichage | ✅ 7 critères sur 7 |
 | Boîtier | Console montée et fonctionnelle boîtier fermé | ✅ |
-| Jeu sur la console | Exigences C1 à C8 | ⏳ Projet Snake |
-| Joueur du navigateur | Exigences N1 à N7 | ⏳ Projet Snake |
+| Snake solo (jalon 1) | Exigences C1 à C8 | ✅ 8 sur 8 |
+| Joueur du navigateur | Exigences N1 à N7 | ⏳ Jalons 2 à 4 |
 
 ## Modules sur breadboard (TD2)
 
@@ -94,19 +94,33 @@ est décrit sur la page [Firmware](conception/firmware.md).
 
 ## Jeu et joueur du navigateur (projet Snake)
 
-Ces exigences seront vérifiées une par une pendant le projet, puis lors de la
+Ces exigences seront vérifiées une par une, jalon par jalon : C1 à C8 au jalon 1, N1,
+N2 et N7 au jalon 2, N3 à N5 au jalon 3, N6 au jalon 4, puis toutes ensemble lors de la
 démonstration finale.
+
+### Le jeu sur la console (jalon 1)
+
+**Méthode :** des parties jouées sur la carte soudée, en suivant le moniteur série
+(changements de phase, virages, pommes, cause de la fin). Avant de téléverser, le code
+a aussi été testé en simulation sur PC : un joueur automatique a enchaîné plusieurs
+parties (jusqu'à 104 pommes), en vérifiant à chaque image que l'écran correspondait à la
+grille.
+
+| Exigence | Critère | Résultat | État |
+|---|---|---|---|
+| C1 | Serpent sur une grille, cadence régulière, 4 directions au joystick | Grille 20 × 24, une case toutes les 150 ms ; OK après l'inversion de l'axe Y | ✅ |
+| C2 | Pas de demi-tour | Pousser à l'opposé ne fait rien, même avec deux virages rapides entre deux pas | ✅ |
+| C3 | Nourriture sur une case libre, le serpent grandit, le score augmente | +1 point et +1 case par pomme, jamais de pomme sur le serpent | ✅ |
+| C4 | Fin de partie sur un mur ou sur le corps | « Dans le mur » ou « Tu t'es mordu » | ✅ |
+| C5 | Écran d'attente, partie, écran de fin (machine à états) | Menu → Partie → Fin → Menu, sans redémarrer | ✅ |
+| C6 | Pas de scintillement | 2 ou 3 cases redessinées par pas, écran complet seulement aux changements de phase | ✅ |
+| C7 | Aucun `delay()` dans la boucle principale | Boucle à 16 ms, serpent cadencé avec `millis()` | ✅ |
+| C8 | Démonstration sur la carte soudée | Sur la console montée dans son boîtier | ✅ |
+
+### Le joueur du navigateur (jalons 2 à 4)
 
 | Exigence | Critère | État |
 |---|---|---|
-| C1 | Serpent sur une grille, cadence régulière, 4 directions au joystick | ⏳ |
-| C2 | Pas de demi-tour | ⏳ |
-| C3 | Nourriture sur une case libre, le serpent grandit, le score augmente | ⏳ |
-| C4 | Fin de partie sur un mur ou sur le corps | ⏳ |
-| C5 | Écran d'attente, partie, écran de fin (machine à états) | ⏳ |
-| C6 | Pas de scintillement | ⏳ |
-| C7 | Aucun `delay()` dans la boucle principale | ⏳ |
-| C8 | Démonstration sur la carte soudée | ⏳ |
 | N1 | Point d'accès Wi-Fi et page servis par la console | ⏳ |
 | N2 | WebSocket dans les deux sens | ⏳ |
 | N3 | Rôle différent du joueur 1, qui change la partie | ⏳ |
