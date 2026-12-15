@@ -116,6 +116,10 @@ grille.
 | C6 | Pas de scintillement | 2 ou 3 cases redessinées par pas, écran complet seulement aux changements de phase | ✅ |
 | C7 | Aucun `delay()` dans la boucle principale | Boucle à 16 ms, serpent cadencé avec `millis()` | ✅ |
 | C8 | Démonstration sur la carte soudée | Sur la console montée dans son boîtier | ✅ |
+| Fluidité | Pas de lag, quelle que soit l'alimentation | D'abord du lag sur l'USB d'un PC (port série bloquant) ; fluide sur PC et sur secteur après correction | ✅ |
+
+Le détail du problème de lag et de sa résolution est sur la page
+[Firmware](conception/firmware.md#probleme-lag).
 
 ### Le joueur du navigateur (jalons 2 à 4)
 
