@@ -16,3 +16,4 @@ Maxence DUHAMEL et Romain DELLIEUX.
 | Page | Contenu |
 |---|---|
 | [TD microcontrôleur : modules, carte, soudure et Pong](etudiant-1/2026-09-23.md) | TD1 à TD5 : port série, modules et capteurs, conception de la carte (rev A et rev B), soudure et tests, Pong et boîtier |
+| [Projet Snake : lancement, conception et jalon 1](etudiant-1/2026-12-15.md) | Choix du rôle du joueur 2 (le Bluffeur), conception, premier jet du protocole, jalons et issues, puis le Snake solo complet (C1 à C8) |
