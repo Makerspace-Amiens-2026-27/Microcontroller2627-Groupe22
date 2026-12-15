@@ -7,25 +7,32 @@ Il se développe avec **VSCode** et l'extension **PlatformIO**
 - **Carte cible :** Seeed Studio XIAO ESP32S3 Plus (framework Arduino)
 - **Bibliothèques :** listées dans `platformio.ini` (`lib_deps`), avec leur version
   - `adafruit/DHT sensor library` et `adafruit/Adafruit Unified Sensor` : capteur DHT11
-  - `adafruit/Adafruit ST7735 and ST7789 Library` : écran TFT ST7789
+  - `adafruit/Adafruit ST7735 and ST7789 Library` : écran TFT ST7789 (tests et Pong)
 
 Le détail des tests (câblage, résultats, vidéos) est dans le journal de bord :
 [TD microcontrôleur](../../docs/journal/etudiant-1/2026-09-23.md). Les tests de la carte
-soudée sont sur la page [Fabrication et assemblage](../../docs/fabrication/etape-2.md).
+soudée sont sur la page [Fabrication et assemblage](../../docs/fabrication/etape-2.md),
+et le Pong est expliqué sur la page [Firmware](../../docs/conception/firmware.md).
 
 ## Organisation
 
 ```text
 firmware/
-└── tests-modules/
-    ├── platformio.ini    carte, bibliothèques, un environnement par programme
+├── tests-modules/        programmes de test des TD
+│   ├── platformio.ini    carte, bibliothèques, un environnement par programme
+│   ├── include/
+│   │   └── config.h      brochage de la console (toutes les broches)
+│   └── src/              un fichier par programme de test
+└── pong/                 Pong 1 joueur sur la carte soudée
+    ├── platformio.ini    environnement pong
     ├── include/
-    │   └── config.h      brochage de la console (toutes les broches)
-    └── src/              un fichier par programme de test
+    │   └── config.h      brochage de la carte + réglages du jeu
+    └── src/
+        └── main.cpp      le jeu
 ```
 
-Toutes les broches sont dans `include/config.h` : si le câblage change, on ne modifie
-que ce fichier.
+Dans chaque projet, toutes les broches sont dans `include/config.h` : si le câblage
+change, on ne modifie que ce fichier.
 
 Le dossier `.pio/` (fichiers de compilation) est ignoré par git : ne le commitez pas.
 
@@ -53,6 +60,21 @@ dans `platformio.ini`. Un environnement ne compile qu'un seul fichier.
 Si aucun environnement n'est choisi dans la barre du bas, c'est `test_carte` qui est
 compilé (réglage `default_envs` du `platformio.ini`).
 
+## Le Pong
+
+`pong/src/main.cpp` : Pong à un joueur, d'après le tuto
+[Le Pong sur la console](https://doc.makerspace-amiens.fr/workshops/microcontroleur/tutorials/collisions-fsm-pong/).
+
+- **Commandes :** joystick gauche / droite pour la raquette, appui sur le stick (ou SW1)
+  pour démarrer et pour revenir au titre.
+- **Au démarrage :** ne pas toucher au joystick, c'est le moment de la calibration.
+- **Moniteur série (115200) :** affiche les changements de phase (`Title -> Playing`,
+  `Balle perdue, vies = 2`, `Playing -> GameOver (score 11)`…).
+- **Réglages :** taille de la raquette et de la balle, vitesses, nombre de vies et pause
+  du service sont dans `pong/include/config.h`.
+- Si la raquette part du mauvais côté sur une autre carte, changer
+  `JOYSTICK_X_DIRECTION` en haut de `main.cpp` (`-1.0f` sur la nôtre).
+
 ## Brochage
 
 | Module | Broche XIAO |
@@ -69,10 +91,11 @@ compilé (réglage `default_envs` du `platformio.ini`).
 
 ## Compiler et téléverser
 
-1. Dans VSCode, ouvrez le dossier `firmware/tests-modules/` (`File > Open Folder`),
-   pas la racine du repo : sinon PlatformIO ne détecte pas le projet.
-2. Dans la barre du bas, cliquez sur le nom de l'environnement (`env:...`) et
-   choisissez le programme à tester.
+1. Dans VSCode, ouvrez le dossier `firmware/tests-modules/` ou `firmware/pong/`
+   (`File > Open Folder`), pas la racine du repo : sinon PlatformIO ne détecte pas le
+   projet.
+2. Pour les tests, cliquez sur le nom de l'environnement (`env:...`) dans la barre du
+   bas et choisissez le programme. Le Pong n'a qu'un environnement, `pong`.
 3. Branchez la carte en USB.
 4. Dans la barre du bas : **✓** pour compiler, **→** pour téléverser, **🔌** pour ouvrir
    le moniteur série (ou **Upload and Monitor** dans le menu PlatformIO).
