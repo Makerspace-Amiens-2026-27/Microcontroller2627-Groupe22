@@ -46,3 +46,10 @@ constexpr float JOYSTICK_Y_DIRECTION = -1.0f;    // inversé aussi sur notre car
 
 // ---------- Menu ----------
 constexpr bool DUO_AVAILABLE = false;   // le mode duo arrive avec le réseau (jalon 2)
+
+// ---------- Consommation et moniteur série ----------
+// Fréquence du processeur : 240 MHz par défaut, beaucoup plus qu'il n'en faut pour le
+// Snake. 160 MHz consomme moins et laisse assez de marge pour le Wi-Fi au jalon 2.
+constexpr uint32_t CPU_FREQ_MHZ = 160;
+// Messages de debug au moniteur série (virages, pommes, fin de partie)
+constexpr bool DEBUG_SERIAL = true;
