@@ -92,11 +92,15 @@ compilé (réglage `default_envs` du `platformio.ini`).
 - **Commandes :** joystick pour diriger le serpent (et choisir le mode dans le menu),
   appui sur le stick ou SW1 pour lancer une partie et revenir au menu.
 - **Au démarrage :** ne pas toucher au joystick, c'est le moment de la calibration.
-- **Moniteur série (115200) :** changements de phase (`Menu -> Partie`), virages,
-  pommes mangées et cause de la fin de partie.
+- **Moniteur série (115200) :** les virages, les pommes mangées et la fin de partie,
+  rien d'autre.
 - **Réglages :** taille de la grille, vitesse du serpent, longueur de départ et sens des
   axes du joystick dans `snake/include/config.h`. Le mode duo s'activera avec
   `DUO_AVAILABLE` quand le réseau sera prêt (jalon 2).
+- **Consommation et debug :** le processeur tourne à 160 MHz (`CPU_FREQ_MHZ`), le port
+  série ne bloque jamais (`Serial.setTxTimeoutMs(0)`), et `DEBUG_SERIAL = false` coupe
+  tous les messages. Sans ça, branchée sur un PC sans moniteur ouvert, la console
+  laggait.
 
 ## Brochage
 
