@@ -32,12 +32,13 @@ flowchart LR
 | **Écran TFT** | Affiche le jeu, piloté en SPI (le signal le plus rapide de la carte) |
 | **Connecteur I2C** | Réservé pour ajouter un module plus tard (capteur, manette…) |
 | **LED témoin** | S'allume dès que la carte est alimentée |
-| **Navigateur** | Le joueur 2, connecté en Wi-Fi à la console (à faire pendant le projet Snake) |
+| **Navigateur** | Le joueur 2 (le Bluffeur), connecté en Wi-Fi à la console |
 
 ## Les pages de conception
 
 - [Électronique](electronique/index.md) : l'architecture électronique et la
   [carte principale](electronique/carte-principale.md) (schéma, rev A, rev B, nomenclature).
-- [Firmware](firmware.md) : l'organisation du code, les programmes de test et le Pong.
-- [Software](software.md) : la page web du joueur 2 et sa communication avec la console
-  (projet Snake, à venir).
+- [Firmware](firmware.md) : l'organisation du code, les programmes de test, le Pong et
+  la conception du Snake.
+- [Software](software.md) : la page web du joueur 2 et le protocole de communication avec
+  la console.
