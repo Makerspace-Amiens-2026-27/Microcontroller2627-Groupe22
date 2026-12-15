@@ -38,6 +38,6 @@ flowchart LR
 
 - [Électronique](electronique/index.md) : l'architecture électronique et la
   [carte principale](electronique/carte-principale.md) (schéma, rev A, rev B, nomenclature).
-- [Firmware](firmware.md) : l'organisation du code et les programmes de test.
+- [Firmware](firmware.md) : l'organisation du code, les programmes de test et le Pong.
 - [Software](software.md) : la page web du joueur 2 et sa communication avec la console
   (projet Snake, à venir).
