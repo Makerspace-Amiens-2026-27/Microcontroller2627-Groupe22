@@ -8,7 +8,7 @@ title: Tests et résultats
 
 Cette page reprend les critères de la page [Objectifs du projet](objectifs.md) et montre
 comment chacun est vérifié. Les tests sont faits dans l'ordre où la console se
-construit : les modules seuls, puis la carte, puis le jeu.
+construit : les modules seuls, puis la carte, puis le Pong, puis le Snake.
 
 ## Synthèse
 
@@ -17,8 +17,9 @@ construit : les modules seuls, puis la carte, puis le jeu.
 | Modules sur breadboard (TD2) | Bouton, joystick, buzzer, écran, puis les quatre ensemble | ✅ 8 tests sur 8 |
 | Capteurs en plus | DHT11, capteur de son KY-037, laser KY-008 | ✅ 4 tests sur 4 |
 | Conception de la carte (TD3) | ERC du schéma (validation 1), DRC du routage (validation 2) | ✅ Validé par l'encadrant |
-| Carte soudée (TD4) | Alimentation, LED, boutons, joystick | ✅ Jusqu'à l'étape 8.3 |
-| Carte soudée (TD4) | Écran, test global | ⏳ À faire |
+| Carte soudée (TD4) | Alimentation, LED, boutons, joystick, écran | ✅ Toutes les étapes |
+| Pong (TD5) | Cycle complet, collisions, score, vies, affichage | ✅ 7 critères sur 7 |
+| Boîtier | Console montée et fonctionnelle boîtier fermé | ✅ |
 | Jeu sur la console | Exigences C1 à C8 | ⏳ Projet Snake |
 | Joueur du navigateur | Exigences N1 à N7 | ⏳ Projet Snake |
 
@@ -58,7 +59,9 @@ Le détail des deux révisions est sur la page
 
 **Méthode :** les tests de la page [Étape 2 : tester la carte](fabrication/etape-2.md),
 dans l'ordre : hors tension au multimètre, mise sous tension, puis nos programmes du TD2
-sur la carte (`blink`, puis `test_carte`).
+sur la carte (`blink`, puis `test_carte`). L'écran et le test global ont été validés
+directement avec le Pong, qui utilise l'écran, le joystick et le bouton du stick
+ensemble.
 
 | Test | Attendu | Validé |
 |---|---|---|
@@ -69,8 +72,25 @@ sur la carte (`blink`, puis `test_carte`).
 | 8.1 Téléversement | LED orange qui clignote | ✅ |
 | 8.2 SW1 (D5) et SW2 (D6) | HIGH au repos, LOW appuyé, 1 appui = 1 message | ✅ |
 | 8.3 Joystick | Au repos X ≈ 1880 à 1900, Y ≈ 1870 à 1913 ; 0 / 4095 aux butées ; 0 / -1 / +1 une fois normalisé | ✅ |
-| 8.4 Écran | « PONG », un rectangle et un disque | ⏳ |
-| 8.5 Test global | Le point suit le joystick | ⏳ |
+| 8.4 Écran | Texte et formes affichés, bonnes couleurs | ✅ Validé avec le Pong |
+| 8.5 Test global | Un objet suit le joystick, réaction au bouton | ✅ Validé avec le Pong |
+
+## Pong (TD5)
+
+**Méthode :** les critères de validation du tuto
+[Le Pong sur la console](https://doc.makerspace-amiens.fr/workshops/microcontroleur/tutorials/collisions-fsm-pong/),
+vérifiés en jouant plusieurs parties sur la carte soudée, puis boîtier fermé. Le code
+est décrit sur la page [Firmware](conception/firmware.md).
+
+| Critère | Attendu | Résultat | Validé |
+|---|---|---|---|
+| Cycle complet | Titre → partie → Game Over → titre, sans reflasher | OK, plusieurs parties d'affilée | ✅ |
+| Raquette | Suit le joystick, sans sortir de l'écran | OK après `JOYSTICK_X_DIRECTION = -1` (sens inversé au départ) | ✅ |
+| Rebonds | La balle ne reste jamais collée à un mur ou à la raquette | OK | ✅ |
+| Score | +1 à chaque renvoi | Jusqu'à 29 points en une partie | ✅ |
+| Vies | 3 au départ, -1 par balle ratée, Game Over à 0 | OK, score final affiché | ✅ |
+| Affichage | Pas de scintillement | OK | ✅ |
+| Boucle de jeu | Aucun `delay()` dans `loop()` | Service attendu avec `millis()` | ✅ |
 
 ## Jeu et joueur du navigateur (projet Snake)
 
