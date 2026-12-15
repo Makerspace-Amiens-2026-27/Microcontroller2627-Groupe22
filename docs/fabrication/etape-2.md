@@ -97,10 +97,15 @@ fois soudée. Le programme `blink` seul fait la même chose.
 | 8.2 SW2 (D6) | Pareil, à travers la résistance de 1 kΩ | ✅ |
 | 8.3 Joystick brut | Au repos X ≈ 1880 à 1900, Y ≈ 1870 à 1913 ; 0 / 4095 aux butées ; bouton lu | ✅ |
 | 8.3 Joystick normalisé | 0 au repos, -1 / +1 aux butées | ✅ |
-| 8.4 Écran | « PONG », un rectangle et un disque | ⏳ À faire |
-| 8.5 Test global | Le point suit le joystick | ⏳ À faire |
+| 8.4 Écran | Texte et formes affichés, bonnes couleurs | ✅ Validé avec le Pong |
+| 8.5 Test global | Un objet suit le joystick, réaction au bouton | ✅ Validé avec le Pong |
 
 ## La suite
 
-Monter l'écran sur son connecteur (carte débranchée), puis lancer les programmes `ecran`
-et `test_global`. Une fois tous les tests passés, la carte est prête pour le Pong.
+On a monté l'écran sur son connecteur (carte débranchée), puis on est passé directement
+au Pong : il utilise l'écran, le joystick et le bouton du stick en même temps, donc il
+valide les étapes 8.4 et 8.5 d'un coup. Le détail est sur les pages
+[Firmware](../conception/firmware.md) et [Tests et résultats](../tests.md).
+
+Il ne reste plus qu'à monter la console dans son boîtier :
+[Étape 3 : monter le boîtier](etape-3.md).
