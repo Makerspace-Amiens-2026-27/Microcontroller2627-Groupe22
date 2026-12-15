@@ -11,7 +11,8 @@ permalink: /
 Une console de jeu portable façon Game Boy, construite autour d'une **XIAO ESP32S3** :
 un écran couleur, un joystick et deux boutons sur une carte électronique qu'on a
 conçue sous KiCad, puis soudée. Le but final : un **Snake à deux joueurs**, un sur la
-console et l'autre sur son téléphone, relié en Wi-Fi.
+console et l'autre sur son téléphone, relié en Wi-Fi, qui joue le **Bluffeur** : il pose
+les pommes, et certaines sont empoisonnées.
 {: .fs-6 .fw-300 }
 
 [Repo GitHub]({{ site.gh_edit_repository }}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
@@ -39,7 +40,11 @@ console et l'autre sur son téléphone, relié en Wi-Fi.
 | TD3 | Conception de la carte sous KiCad : schéma (validation 1) et routage (validation 2) | ✅ Validé |
 | TD4 | Soudure de la carte finale et tests | ✅ Terminé |
 | TD5 | Pong sur la carte, console montée dans son boîtier | ✅ Terminé |
-| Projet | Snake multijoueur (console + navigateur) | ⏳ À venir |
+| Snake : jalon 1 | Snake en solo sur la console (C1 à C8), rôle du joueur 2 conçu | ✅ Terminé |
+| Snake : jalon 2 | Squelette réseau : point d'accès, page, WebSocket, protocole (N1, N2, N7) | 🔄 En cours |
+| Snake : jalon 3 | Le Bluffeur jouable de bout en bout (N3, N4, N5) | ⏳ À venir |
+| Snake : jalon 4 | Robustesse : déconnexions, messages invalides, parties enchaînées (N6) | ⏳ À venir |
+| Snake : jalon 5 | Documentation et démo | ⏳ À venir |
 
 ## Ce qu'on a déjà
 
@@ -54,6 +59,9 @@ console et l'autre sur son téléphone, relié en Wi-Fi.
 - **Un Pong qui tourne sur la console**, avec une machine à états, des collisions
   fiables et un affichage sans scintillement, plus tous nos programmes de test :
   [Firmware](conception/firmware.md).
+- **Le Snake en solo** (jalon 1) : menu, pommes, score, record, collisions et écran de
+  fin, avec un code découpé en modules. Le mode duo contre le Bluffeur arrive avec le
+  réseau.
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:1rem 0;">
 <figure style="flex:1 1 240px;max-width:320px;margin:0;"><img src="{{ '/assets/images/pong-en-jeu.jpg' | relative_url }}" alt="La console montée, en pleine partie de Pong" style="width:100%;border-radius:4px;"><figcaption style="font-size:0.85em;opacity:0.8;">La console montée, en pleine partie de Pong</figcaption></figure>
