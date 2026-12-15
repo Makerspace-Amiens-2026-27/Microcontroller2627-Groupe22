@@ -7,10 +7,10 @@ nav_order: 3
 
 # Firmware
 
-Le firmware est le code qui tourne sur la XIAO. Pour l'instant, il se compose des
-**programmes de test** des TD (un programme par module, puis un test de la carte
-soudée) et du **Pong**, le premier jeu complet sur la console. Le Snake reprendra la
-même structure que le Pong.
+Le firmware est le code qui tourne sur la XIAO. Il se compose des **programmes de
+test** des TD (un programme par module, puis un test de la carte soudée), du **Pong**,
+le premier jeu complet sur la console, puis du **Snake**, le jeu du projet, qui reprend
+la même base que le Pong mais découpée en modules.
 
 ## Environnement
 
@@ -28,7 +28,7 @@ même structure que le Pong.
 
 ## Organisation du code
 
-Le firmware est rangé en **deux projets PlatformIO** dans `project/firmware/` :
+Le firmware est rangé en **trois projets PlatformIO** dans `project/firmware/` :
 
 ```text
 firmware/
@@ -36,14 +36,18 @@ firmware/
 │   ├── platformio.ini    un environnement par programme
 │   ├── include/config.h  brochage de la console
 │   └── src/              un fichier par programme
-└── pong/                 le Pong sur la carte soudée
+├── pong/                 le Pong sur la carte soudée
+│   ├── platformio.ini
+│   ├── include/config.h  brochage + réglages du jeu
+│   └── src/main.cpp
+└── snake/                le Snake du projet, en modules
     ├── platformio.ini
-    ├── include/config.h  brochage + réglages du jeu
-    └── src/main.cpp
+    ├── include/config.h  brochage, grille, vitesse, joystick
+    └── src/              main, input, game, renderer (.h + .cpp)
 ```
 
 Dans `tests-modules`, chaque environnement ne compile qu'un seul fichier de `src/`, ce
-qui évite d'avoir plusieurs `setup()` et `loop()` en même temps. Dans les deux projets,
+qui évite d'avoir plusieurs `setup()` et `loop()` en même temps. Dans les trois projets,
 toutes les broches sont dans `include/config.h` : si le câblage change, on ne modifie
 que ce fichier.
 
@@ -142,6 +146,115 @@ Toutes les 16 ms, `loop()` fait trois choses, toujours dans le même ordre :
 > correction, la raquette partait à gauche quand on poussait à droite. On a réglé ça
 > avec une seule constante, `JOYSTICK_X_DIRECTION = -1.0f`, en haut de `main.cpp`.
 
+## Le Snake
+
+{: .note }
+> **Jalon 1 terminé :** le Snake se joue entièrement sur la console, en solo, sans
+> réseau. La conception a été faite sur papier avant le code (séance P1). Les règles du
+> mode duo sont sur la page [Objectifs du projet](../objectifs.md), le protocole avec le
+> téléphone sur la page [Software](software.md).
+
+### Ce que fait le jalon 1
+
+| Écran | Ce qu'on y fait |
+|---|---|
+| **Menu** | « SNAKE », le choix du mode et le record. SOLO est sélectionné ; DUO est grisé (« bientôt ») jusqu'au jalon 2. Appui sur le stick ou SW1 pour lancer |
+| **Partie** | Le serpent (tête vert clair, corps vert foncé) part vers la droite. Une pomme rouge apparaît sur une case libre ; chaque pomme donne +1 point et une case de plus. Le bandeau affiche le score et le record |
+| **Fin** | « PERDU, dans le mur » ou « tu t'es mordu » (ou « BRAVO » si la grille est pleine), avec le score, le record et « Nouveau record ! ». Un appui ramène au menu |
+
+Un quadrillage gris très foncé aide à se repérer sans gêner la lecture. Il est dessiné
+une seule fois par partie, sur la marge d'un pixel que laisse chaque case.
+
+### La grille
+
+L'écran (240 × 320 en portrait) est découpé en cases de **12 px**, sous le bandeau de
+score de 24 px : ça donne une grille de **20 colonnes × 24 lignes**, soit 480 cases. Le
+jeu ne raisonne qu'en cases (colonne, ligne) ; on ne passe en pixels qu'au moment de
+dessiner : `x = colonne × 12` et `y = 24 + ligne × 12`.
+
+### Les données
+
+| Donnée | Comment | Pourquoi |
+|---|---|---|
+| Corps du serpent | Tableau circulaire de 480 positions, avec l'indice de la tête et la longueur | Avancer = écrire une nouvelle tête et oublier la queue, sans décaler tout le tableau |
+| Occupation de la grille | Un tableau 20 × 24 : case vide, serpent, bonne pomme ou pomme empoisonnée | Savoir tout de suite si une case est prise : collisions, case libre pour une pomme, validation des poses du joueur 2 |
+| Direction | Direction actuelle + prochaine direction demandée | Le joystick est lu toutes les 16 ms, mais le serpent ne tourne qu'au pas suivant |
+| Partie | Phase, mode (solo ou duo), score, stock de poisons, minuteurs | Tout l'état du jeu au même endroit, comme `Game` dans le Pong |
+
+Le serpent commence avec **4 cases** au centre de la grille, vers la droite.
+
+### Le rythme
+
+La boucle de jeu reste celle du Pong : une image toutes les **16 ms**, sans `delay()`.
+Le serpent, lui, a son **propre minuteur** avec `millis()` : il avance d'une case toutes
+les **150 ms** (100 ms pendant les 5 s qui suivent une pomme empoisonnée). Entre deux
+pas, la boucle continue de lire le joystick, de répondre au réseau et de gérer les
+minuteurs du jeu.
+
+### Les commandes
+
+- On garde l'axe du joystick **le plus incliné**, au-delà de 0,5 : une diagonale
+  devient la direction dominante.
+- La direction demandée est mémorisée et appliquée **au pas suivant**.
+- Un demi-tour (droite → gauche directement) est ignoré : le serpent continue tout
+  droit (exigence C2).
+
+### L'affichage
+
+À chaque pas, on ne redessine que **deux cases** : la nouvelle tête, et l'ancienne
+queue qu'on efface. Quand le serpent grandit, la queue reste en place ; après une pomme
+empoisonnée, on efface les 2 cases perdues. L'écran complet n'est redessiné qu'aux
+changements de phase, comme dans le Pong (exigence C6).
+
+### La machine à états
+
+```mermaid
+stateDiagram-v2
+  [*] --> Menu
+  Menu --> Partie : appui, mode solo
+  Menu --> AttenteJ2 : appui, mode duo
+  AttenteJ2 --> Partie : téléphone connecté + appui
+  Partie --> Pause : téléphone déconnecté (duo)
+  Pause --> Partie : téléphone reconnecté
+  Partie --> Fin : serpent mort, ou 15 points en duo
+  Fin --> Menu : appui
+```
+
+Au jalon 1, seules les phases **Menu**, **Partie** et **Fin** sont codées (mode solo).
+L'attente du joueur 2 et la pause arriveront avec le réseau. L'écran d'attente du mode
+duo affichera le nom du Wi-Fi de la console et l'adresse à ouvrir sur le téléphone.
+
+### Les modules
+
+| Fichiers | Rôle |
+|---|---|
+| `include/config.h` | Broches, grille (20 × 24 cases de 12 px), vitesse du serpent, réglages du joystick |
+| `src/input.h`, `input.cpp` | Joystick (calibration, axe le plus incliné) et boutons (anti-rebond de 30 ms) |
+| `src/game.h`, `game.cpp` | Grille, serpent, pommes, score, record et machine à états. Ne sait rien de l'écran ni du réseau : il calcule, le reste affiche |
+| `src/renderer.h`, `renderer.cpp` | Écran complet aux changements de phase, sinon seulement les cases qui ont changé |
+| `src/main.cpp` | La boucle seule : lire les entrées, mettre à jour le jeu, dessiner, toutes les 16 ms |
+| `network` (à venir) | Point d'accès Wi-Fi, page web, WebSocket et validation des messages (jalon 2) |
+
+Chaque `.h` ne montre que ce dont les autres modules ont besoin ; tout le reste est
+`static` dans son `.cpp`. Par exemple, le corps du serpent et la grille ne sont
+modifiables que par `game.cpp`.
+
+### Les points délicats
+
+- **Le demi-tour** est testé au moment du pas, contre la direction **réellement prise**
+  au pas d'avant, et pas au moment où on pousse le joystick. Sinon, deux virages rapides
+  entre deux pas (bas puis gauche, en allant à droite) feraient faire un demi-tour au
+  serpent.
+- **La queue libère sa case avant le test du corps** : la tête a le droit d'entrer dans
+  la case que la queue quitte au même moment. Quand le serpent mange, la queue reste en
+  place : c'est comme ça qu'il grandit.
+- **La pomme sur une case libre** : on tire un numéro au hasard parmi les cases libres,
+  puis on va chercher la case qui porte ce numéro. Ça marche même quand la grille est
+  presque pleine, sans boucle d'essais au hasard.
+- **Les axes du joystick** : sur la carte de l'encadrant, le joystick est tourné par
+  rapport à l'écran, donc les deux axes sont inversés. On règle ça avec
+  `JOYSTICK_X_DIRECTION` et `JOYSTICK_Y_DIRECTION` (à `-1.0f`) dans `config.h`.
+
 ## Les principes qu'on applique partout
 
 ```mermaid
@@ -164,20 +277,14 @@ flowchart LR
 
 ## Compiler et téléverser
 
-1. Ouvrir le dossier du projet dans VSCode : `project/firmware/tests-modules/` ou
-   `project/firmware/pong/`.
+1. Ouvrir le dossier du projet dans VSCode : `project/firmware/tests-modules/`,
+   `project/firmware/pong/` ou `project/firmware/snake/`.
 2. Pour les tests, choisir l'environnement dans la barre du bas (`env:...`).
 3. Téléverser avec **→**, puis ouvrir le moniteur série avec l'icône de prise. Pour le
-   Pong, ne pas toucher au joystick au démarrage : c'est le moment de la calibration.
+   Pong et le Snake, ne pas toucher au joystick au démarrage : c'est le moment de la
+   calibration.
 
 Si la carte n'est plus reconnue : maintenir **BOOT**, brancher l'USB, relâcher BOOT,
 puis téléverser à nouveau.
-
-## La suite
-
-Le Snake reprendra la base du Pong : boucle à 16 ms, machine à états pour les écrans
-(attente, partie, fin) et affichage de ce qui change seulement. Il sera découpé en
-modules (`input`, `game`, `renderer`, `network`), avec un protocole WebSocket documenté
-pour le joueur du navigateur.
 
 [📁 Code du firmware]({{ site.gh_edit_repository }}/tree/main/project/firmware){: .btn }
