@@ -16,7 +16,12 @@ Projet de l'atelier Microcontrôleurs du MakerSpace d'Amiens (UniLaSalle).
 - [x] TD3 : carte conçue sous KiCad (rev A sur 2 couches, rev B sur 1 couche), validations 1 et 2
 - [x] TD4 : carte finale soudée et testée
 - [x] TD5 : Pong sur la carte, console montée dans son boîtier
-- [ ] Projet : Snake multijoueur
+- [ ] Projet Snake multijoueur (joueur 2 : le Bluffeur)
+  - [x] Jalon 1 : Snake en solo
+  - [ ] Jalon 2 : squelette réseau
+  - [ ] Jalon 3 : le joueur 2
+  - [ ] Jalon 4 : robustesse
+  - [ ] Jalon 5 : documentation et démo
 
 ## Équipe 22
 
