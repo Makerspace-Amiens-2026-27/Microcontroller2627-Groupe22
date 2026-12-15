@@ -21,7 +21,40 @@ Faire une console de poche qui se tient à deux mains, avec un jeu jouable à de
 - le **joueur 1** joue au Snake sur la console, au joystick ;
 - le **joueur 2** n'a pas de manette : il rejoint la partie depuis son téléphone,
   sur une page web servie par la console. Il ne joue pas au même jeu que le premier
-  (multijoueur asymétrique), et son rôle est à inventer.
+  (multijoueur asymétrique) : c'est **le Bluffeur**.
+
+## Le jeu : un Snake contre un Bluffeur
+
+Au démarrage, un menu permet de choisir le mode au joystick : **solo** ou **duo**.
+
+**En solo**, c'est un Snake classique : la console pose les pommes, le serpent grandit
+à chaque pomme, et la partie s'arrête sur un mur ou sur son propre corps. Le meilleur
+score est gardé tant que la console reste allumée.
+
+**En duo**, le joueur 2 devient le Bluffeur. Sur son téléphone, il voit la grille et
+pose lui-même les pommes, en choisissant pour chacune si elle est **bonne** ou
+**empoisonnée**. Sur la console, toutes les pommes ont la même couleur : le joueur 1
+doit deviner.
+
+| Règle | Valeur |
+|---|---|
+| Bonne pomme | +1 point, le serpent grandit d'une case |
+| Pomme empoisonnée | -2 points (jamais sous 0), le serpent perd 2 cases et accélère pendant 5 s |
+| Stock de poisons | 3 au maximum, +1 toutes les 15 s |
+| Pommes en jeu | 3 au maximum en même temps |
+| Distance à la tête | Pas de pomme à moins de 3 cases de la tête (sinon impossible à éviter) |
+| Pas de pomme pendant 5 s | La console en pose une bonne, pour que le jeu ne bloque jamais |
+| Le joueur 1 gagne | À 15 points |
+| Le joueur 2 gagne | Si le serpent meurt : mur, corps, ou taille 0 |
+| Téléphone déconnecté | Le jeu se met en pause, puis reprend quand la page se reconnecte |
+
+Avant de choisir, on a comparé huit rôles (maître du jeu, saboteur, allié, parieur,
+chasseur, architecte, banquier, bluffeur) avec les deux questions du lancement de
+projet : **chaque joueur peut-il gagner ?** et **chacun a-t-il toujours quelque chose
+à faire ?** Le Bluffeur répond oui aux deux : le joueur 1 joue au Snake en devinant
+quelles pommes sont piégées, et le joueur 2 doit sans arrêt choisir où poser et quand
+bluffer, avec un stock de poisons limité. C'est aussi un vrai jeu différent pour le
+joueur 2 : un jeu de bluff, pas un deuxième Snake.
 
 ## Cahier des charges
 
@@ -68,3 +101,16 @@ flexibilité de **F0** (impératif) à **F3** (négociable).
 | FC11 : documenter le protocole (N7) | Documentation | Liste des messages écrite avant d'être codée | F0 |
 
 La vérification de chaque critère est sur la page [Tests et résultats](tests.md).
+
+## Les jalons du projet
+
+Le projet avance par jalons. Chaque jalon donne un jeu qui marche, marqué par un tag
+sur GitHub, et chacun est découpé en issues dans le repo.
+
+| Jalon | Résultat attendu | Exigences | État |
+|---|---|---|---|
+| 1. Snake en solo | Le Snake se joue entièrement sur la console, sans réseau ; le rôle du joueur 2 est conçu sur papier | C1 à C8 | ✅ Terminé |
+| 2. Squelette réseau | Point d'accès, page servie, WebSocket dans les deux sens, protocole écrit | N1, N2, N7 | 🔄 Protocole en premier jet |
+| 3. Le joueur 2 | Le Bluffeur jouable de bout en bout | N3, N4, N5 | ⏳ |
+| 4. Robustesse | Déconnexions prévues, messages invalides ignorés, parties enchaînées sans redémarrer | N6 | ⏳ |
+| 5. Documentation et démo | Repo complet, démonstration répétée | Toutes | ⏳ |
