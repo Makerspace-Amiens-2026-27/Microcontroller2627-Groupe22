@@ -12,7 +12,7 @@ fabriquée, avec un sachet de composants. Fabriquer un PCB chez un fournisseur p
 à trois semaines, plus que l'intervalle entre deux TD : la carte fournie suit le même
 cahier des charges que la nôtre (même brochage), mais avec **son propre placement**.
 
-Cette section explique comment on l'a soudée, puis testée.
+Cette section explique comment on l'a soudée, testée, puis montée dans son boîtier.
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:1rem 0;">
 <figure style="flex:1 1 300px;max-width:360px;margin:0;"><img src="{{ '/assets/images/carte-soudee-dessus.jpg' | relative_url }}" alt="La carte finale soudée" style="width:100%;border-radius:4px;"><figcaption style="font-size:0.85em;opacity:0.8;">La carte finale soudée</figcaption></figure>
@@ -46,8 +46,8 @@ Cette section explique comment on l'a soudée, puis testée.
 | Étape | Contenu | État |
 |---|---|---|
 | [Étape 1 : souder la carte](etape-1.md) | Ordre de soudure, emplacement de chaque composant, inspection | ✅ |
-| [Étape 2 : tester la carte](etape-2.md) | Tests hors tension, mise sous tension, LED, boutons et joystick | ✅ jusqu'au joystick (8.3) |
-| Écran et test global | Écran monté sur la carte, puis les quatre fonctions ensemble | ⏳ À venir |
+| [Étape 2 : tester la carte](etape-2.md) | Tests hors tension, mise sous tension, LED, boutons, joystick, puis écran avec le Pong | ✅ |
+| [Étape 3 : monter le boîtier](etape-3.md) | Inserts filetés posés à chaud, carte dans le fond, capot vissé | ✅ |
 
 ## Fichiers
 
