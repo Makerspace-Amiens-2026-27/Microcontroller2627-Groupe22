@@ -26,7 +26,7 @@ construit : les modules seuls, puis la carte, puis le Pong, puis le Snake.
 ## Modules sur breadboard (TD2)
 
 Chaque module est testé seul, avec son propre programme. Le détail (câblage, code,
-vidéos) est dans le [journal de bord](journal/etudiant-1/2026-09-23.md).
+vidéos) est dans le [journal de bord](journal/etudiant-1/2026-11-13.md).
 
 | Test | Attendu | Mesuré | Validé |
 |---|---|---|---|
