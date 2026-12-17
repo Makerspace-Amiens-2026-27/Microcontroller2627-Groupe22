@@ -104,8 +104,8 @@ La vérification de chaque critère est sur la page [Tests et résultats](tests.
 
 ## Les jalons du projet
 
-Le projet avance par jalons. Chaque jalon donne un jeu qui marche, marqué par un tag
-sur GitHub, et chacun est découpé en issues dans le repo.
+Le projet avance par jalons, en suivant le découpage du sujet. Chaque jalon donne un
+jeu qui marche : on ne passe au suivant qu'avec une version testée sur la carte.
 
 | Jalon | Résultat attendu | Exigences | État |
 |---|---|---|---|
