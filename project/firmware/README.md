@@ -10,7 +10,7 @@ Il se développe avec **VSCode** et l'extension **PlatformIO**
   - `adafruit/Adafruit ST7735 and ST7789 Library` : écran TFT ST7789 (tests et Pong)
 
 Le détail des tests (câblage, résultats, vidéos) est dans le journal de bord :
-[TD microcontrôleur](../../docs/journal/etudiant-1/2026-09-23.md). Les tests de la carte
+[TD microcontrôleur](../../docs/journal/etudiant-1/2026-11-13.md). Les tests de la carte
 soudée sont sur la page [Fabrication et assemblage](../../docs/fabrication/etape-2.md),
 et le Pong est expliqué sur la page [Firmware](../../docs/conception/firmware.md).
 
